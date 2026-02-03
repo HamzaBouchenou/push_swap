@@ -6,7 +6,7 @@
 /*   By: hbouchen <hbouchen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 20:53:48 by hbouchen          #+#    #+#             */
-/*   Updated: 2026/02/02 20:53:49 by hbouchen         ###   ########.fr       */
+/*   Updated: 2026/02/03 15:53:50 by hbouchen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	is_valid_number(char *str)
 
 long	ft_atoi(const char *str)
 {
-	long	result;
+	long 	result;
 	int		sign;
 	int		i;
 
@@ -54,6 +54,9 @@ long	ft_atoi(const char *str)
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		result = result * 10 + (str[i] - '0');
+		if ((sign == 1 && result > INT_MAX)
+			|| (sign == -1 && result * sign < INT_MIN))
+			return (LONG_MAX);
 		i++;
 	}
 	return (result * sign);

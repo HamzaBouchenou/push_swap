@@ -6,7 +6,7 @@
 /*   By: hbouchen <hbouchen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 20:53:01 by hbouchen          #+#    #+#             */
-/*   Updated: 2026/02/02 20:53:02 by hbouchen         ###   ########.fr       */
+/*   Updated: 2026/02/03 15:26:11 by hbouchen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static int	add_number(t_stack **stack, char *str)
 	if (!is_valid_number(str))
 		return (0);
 	num = ft_atoi(str);
-	if (num > INT_MAX || num < INT_MIN)
+	if (num == LONG_MAX)
 		return (0);
 	new_node = create_node((int)num);
 	if (!new_node)
